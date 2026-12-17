@@ -1,6 +1,42 @@
 {
- "generated_at": "2026-12-16T23:04:50+00:00",
+ "generated_at": "2026-12-17T03:16:43+00:00",
  "videos": [
+  {
+   "id": "1lviK-3Q4YM",
+   "channel_id": "UCEMj2h7pP4QWkoGnSmaiiYw",
+   "published": "2026-12-17T02:52:50+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-17T03:16:43+00:00",
+   "title": "@daigasikfaan spicy, savory, this is so good. #recipe",
+   "kind": "short"
+  },
+  {
+   "id": "G-xVtun6FtY",
+   "channel_id": "UCPP6JksBPYY3MeFQn5yanIw",
+   "published": "2026-12-17T01:04:46+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-17T03:16:43+00:00",
+   "title": "Razzle, Dazzle or Frazzle",
+   "kind": "short"
+  },
+  {
+   "id": "wtYOyChziQU",
+   "channel_id": "UCEMj2h7pP4QWkoGnSmaiiYw",
+   "published": "2026-12-17T00:28:14+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-17T03:16:43+00:00",
+   "title": "Gonna have to pass on all of these #ai",
+   "kind": "short"
+  },
+  {
+   "id": "wj0fBgyFYh4",
+   "channel_id": "UCqqJQ_cXSat0KIAVfIfKkVA",
+   "published": "2026-12-17T00:00:30+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-17T03:16:43+00:00",
+   "title": "Free Patreon Subscriptions!",
+   "kind": "short"
+  },
   {
    "id": "w9CXGtdrViE",
    "channel_id": "UCx9l0FfNQ3G79_9SBxkhR9g",
@@ -5902,7 +5938,7 @@
    "published": "2026-11-08T15:16:23+00:00",
    "state": "ready",
    "first_seen": "2026-11-08T18:50:46+00:00",
-   "title": "How do you mix the sound of a 200 mph NASCAR race?",
+   "title": "Inside NASCAR's Massive Audio Operations",
    "kind": "video"
   },
   {
