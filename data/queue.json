@@ -1,6 +1,42 @@
 {
- "generated_at": "2026-12-19T14:14:22+00:00",
+ "generated_at": "2026-12-19T18:32:03+00:00",
  "videos": [
+  {
+   "id": "q88sPmHol7E",
+   "channel_id": "UC9CuvdOVfMPvKCiwdGKL3cQ",
+   "published": "2026-12-19T18:00:22+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-19T18:32:03+00:00",
+   "title": "Merry Crimeless! | Yuletide Legends: Who Framed Santa Claus",
+   "kind": "video"
+  },
+  {
+   "id": "z4NEkIBToKE",
+   "channel_id": "UCqqJQ_cXSat0KIAVfIfKkVA",
+   "published": "2026-12-19T17:30:26+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-19T18:32:03+00:00",
+   "title": "Kenji's Complete Guide to Buying Meat",
+   "kind": "video"
+  },
+  {
+   "id": "xUdZ89yUTHE",
+   "channel_id": "UCPP6JksBPYY3MeFQn5yanIw",
+   "published": "2026-12-19T16:41:37+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-19T18:32:03+00:00",
+   "title": "What what the hero?? Advent Day 19 is here. Catch the full video on Patreon for free!",
+   "kind": "short"
+  },
+  {
+   "id": "L0ONskll8q4",
+   "channel_id": "UCx9l0FfNQ3G79_9SBxkhR9g",
+   "published": "2026-12-19T16:00:21+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-19T18:32:03+00:00",
+   "title": "An impossible task? #taskmaster #taskmasterNZ",
+   "kind": "short"
+  },
   {
    "id": "3W9lIlzBpsM",
    "channel_id": "UCKoQPVYSFJt5HFvyKzkFtNg",
@@ -448,7 +484,7 @@
    "published": "2026-12-16T19:33:59+00:00",
    "state": "ready",
    "first_seen": "2026-12-16T23:04:50+00:00",
-   "title": "Roasting 101: Reverse-Sear Prime Rib",
+   "title": "How to Roast the Perfect Prime Rib",
    "kind": "video"
   },
   {
