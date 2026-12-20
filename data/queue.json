@@ -1,6 +1,42 @@
 {
- "generated_at": "2026-12-20T13:23:04+00:00",
+ "generated_at": "2026-12-20T18:26:10+00:00",
  "videos": [
+  {
+   "id": "-A2Ry9J2deU",
+   "channel_id": "UCJLKwTg0IaSMoq6hLHT3CAA",
+   "published": "2026-12-20T18:15:01+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-20T18:26:10+00:00",
+   "title": "Steak Boiled in Citric Acid for an Hour",
+   "kind": "video"
+  },
+  {
+   "id": "rTRQqJ8hgIs",
+   "channel_id": "UC9CuvdOVfMPvKCiwdGKL3cQ",
+   "published": "2026-12-20T18:00:20+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-20T18:26:10+00:00",
+   "title": "Several Series of Unfortunate Events | Yuletide Legends: Who Framed Santa Claus [2]",
+   "kind": "video"
+  },
+  {
+   "id": "GUi2TAGmLJE",
+   "channel_id": "UCJ2ZDzMRgSrxmwphstrm8Ww",
+   "published": "2026-12-20T18:00:03+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-20T18:26:10+00:00",
+   "title": "We’ve Got Some PROBLEMS",
+   "kind": "video"
+  },
+  {
+   "id": "Z27FhFTlPRw",
+   "channel_id": "UCPP6JksBPYY3MeFQn5yanIw",
+   "published": "2026-12-20T17:07:19+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-20T18:26:10+00:00",
+   "title": "Everyone gets a bankrupt! Advent Day 20 is here. Catch the full video on Patreon for free!",
+   "kind": "short"
+  },
   {
    "id": "oMfoQCzA0Zw",
    "channel_id": "UC0intLFzLaudFG-xAvUEO-A",
