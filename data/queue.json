@@ -1,6 +1,33 @@
 {
- "generated_at": "2026-12-22T08:57:59+00:00",
+ "generated_at": "2026-12-22T16:50:38+00:00",
  "videos": [
+  {
+   "id": "uKQnxesc8wM",
+   "channel_id": "UCPP6JksBPYY3MeFQn5yanIw",
+   "published": "2026-12-22T16:40:48+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-22T16:50:38+00:00",
+   "title": "Andrew loves making things harder on himself. Advent Day 22 is here. full video on Patreon for free!",
+   "kind": "short"
+  },
+  {
+   "id": "5xdlD7NhqMU",
+   "channel_id": "UCXq2nALoSbxLMehAvYTxt_A",
+   "published": "2026-12-22T15:30:28+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-22T16:50:38+00:00",
+   "title": "A problem needs solving.",
+   "kind": "short"
+  },
+  {
+   "id": "eAMZW4JxWAU",
+   "channel_id": "UCKoQPVYSFJt5HFvyKzkFtNg",
+   "published": "2026-12-22T14:00:15+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-22T16:50:38+00:00",
+   "title": "Sonic Pico Park",
+   "kind": "video"
+  },
   {
    "id": "g48iG3Hyfxg",
    "channel_id": "UCEMj2h7pP4QWkoGnSmaiiYw",
