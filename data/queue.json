@@ -1,11 +1,128 @@
 {
- "generated_at": "2026-12-25T06:07:05+00:00",
+ "generated_at": "2026-12-25T13:52:57+00:00",
  "videos": [
+  {
+   "id": "vuCLAC0glgQ",
+   "channel_id": "UCutM8N36VPTTFJgwEC2_LFw",
+   "published": "2026-12-25T13:54:46+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-25T13:52:57+00:00",
+   "title": "A Derby Christmas Gift! #derbydatenight #rollerderby #christmas",
+   "kind": "short"
+  },
+  {
+   "id": "q3Ny5CiJfho",
+   "channel_id": "UCT5C7yaO3RVuOgwP8JVAujQ",
+   "published": "2026-12-25T13:00:35+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-25T13:52:57+00:00",
+   "title": "The 12 Days of Taskmas | Taskmaster",
+   "kind": "video"
+  },
+  {
+   "id": "oVMzINRG-oI",
+   "channel_id": "UCKoQPVYSFJt5HFvyKzkFtNg",
+   "published": "2026-12-25T03:59:24+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-25T13:52:57+00:00",
+   "title": "Let Gavin paint",
+   "kind": "short"
+  },
+  {
+   "id": "rl83IhzenGI",
+   "channel_id": "UCEMj2h7pP4QWkoGnSmaiiYw",
+   "published": "2026-12-25T01:43:08+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-25T13:52:57+00:00",
+   "title": "@vegangirlboss air fried banana toast 😋 #breakfast #banana",
+   "kind": "short"
+  },
+  {
+   "id": "KC-hfYluMeM",
+   "channel_id": "UCutM8N36VPTTFJgwEC2_LFw",
+   "published": "2026-12-25T01:20:37+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-25T13:52:57+00:00",
+   "title": "Derby Date Night Vlog #9 - Athens Ohio",
+   "kind": "video"
+  },
+  {
+   "id": "YB4xRdJvzFE",
+   "channel_id": "UCutM8N36VPTTFJgwEC2_LFw",
+   "published": "2026-12-25T01:20:31+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-25T13:52:57+00:00",
+   "title": "Derby Date Night Vlog #8 - Fort Wayne",
+   "kind": "video"
+  },
+  {
+   "id": "zYMxtnI2bp0",
+   "channel_id": "UCutM8N36VPTTFJgwEC2_LFw",
+   "published": "2026-12-25T01:20:25+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-25T13:52:57+00:00",
+   "title": "Derby Date Night Vlog #7 - Naptown",
+   "kind": "video"
+  },
+  {
+   "id": "rSuXhY1zDLY",
+   "channel_id": "UCutM8N36VPTTFJgwEC2_LFw",
+   "published": "2026-12-25T01:20:18+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-25T13:52:57+00:00",
+   "title": "Derby Date Night Vlog #6 - After Party Lore & Cheese with the Brewcity Brusiers",
+   "kind": "video"
+  },
+  {
+   "id": "-Rl3UMDcwpw",
+   "channel_id": "UCutM8N36VPTTFJgwEC2_LFw",
+   "published": "2026-12-25T01:20:13+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-25T13:52:57+00:00",
+   "title": "Derby Date Night Vlog #5 - 2026  Spring Sting Vlog",
+   "kind": "video"
+  },
+  {
+   "id": "1zmcvJMDCAg",
+   "channel_id": "UCutM8N36VPTTFJgwEC2_LFw",
+   "published": "2026-12-25T01:20:09+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-25T13:52:57+00:00",
+   "title": "Derby Date Night Vlog #4 - \"The Experimental Mine\" Tour",
+   "kind": "video"
+  },
+  {
+   "id": "Sxq06cV8BtE",
+   "channel_id": "UCutM8N36VPTTFJgwEC2_LFw",
+   "published": "2026-12-25T01:20:02+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-25T13:52:57+00:00",
+   "title": "Derby Date Night Vlog #3 - Explosions with Cupa-TNT",
+   "kind": "video"
+  },
+  {
+   "id": "k1p334WEmC8",
+   "channel_id": "UCutM8N36VPTTFJgwEC2_LFw",
+   "published": "2026-12-25T01:19:57+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-25T13:52:57+00:00",
+   "title": "Derby Date Night Vlog #2 - Space Jamboree",
+   "kind": "video"
+  },
+  {
+   "id": "kbTggYGdazk",
+   "channel_id": "UCutM8N36VPTTFJgwEC2_LFw",
+   "published": "2026-12-25T01:19:52+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-25T13:52:57+00:00",
+   "title": "Derby Date Night Vlog #1 - Deep Fried Derby Fest",
+   "kind": "video"
+  },
   {
    "id": "F7NL_u9l5yE",
    "channel_id": "UC0aSHiQNMy8IMmS7_8WbtdA",
    "published": "2026-12-24T20:00:20+00:00",
-   "state": "check",
+   "state": "ready",
    "first_seen": "2026-12-24T23:29:05+00:00",
    "title": "HORRIBLE Husbands Ruin the Holidays",
    "kind": "video"
@@ -14,7 +131,7 @@
    "id": "VvL1qBxijvg",
    "channel_id": "UCXq2nALoSbxLMehAvYTxt_A",
    "published": "2026-12-24T20:00:02+00:00",
-   "state": "check",
+   "state": "ready",
    "first_seen": "2026-12-24T23:29:05+00:00",
    "title": "This isn't real... right?",
    "kind": "short"
