@@ -1,6 +1,42 @@
 {
- "generated_at": "2026-12-26T13:11:21+00:00",
+ "generated_at": "2026-12-26T18:07:39+00:00",
  "videos": [
+  {
+   "id": "HOE8wZh4fAs",
+   "channel_id": "UC9CuvdOVfMPvKCiwdGKL3cQ",
+   "published": "2026-12-26T18:00:05+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-26T18:07:39+00:00",
+   "title": "Wildcats in the house! | Kingdom Hearts 2 [23]",
+   "kind": "video"
+  },
+  {
+   "id": "f14cGKDxmGs",
+   "channel_id": "UClMuJ-LqVoH3e_5xZa_rfuw",
+   "published": "2026-12-26T14:22:31+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-26T18:07:39+00:00",
+   "title": "Brooklyn Coffee Shop Episode 109: Cale's Sister visits the shop ft. @rapsody 👩🏾‍🦱🌿❗️",
+   "kind": "short"
+  },
+  {
+   "id": "u1Q44Wb6MZw",
+   "channel_id": "UCKoQPVYSFJt5HFvyKzkFtNg",
+   "published": "2026-12-26T14:00:45+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-26T18:07:39+00:00",
+   "title": "Tenebrae Lux",
+   "kind": "video"
+  },
+  {
+   "id": "993KNwaneUI",
+   "channel_id": "UCnZx--LpG2spgmlxOcC-DRA",
+   "published": "2026-12-26T14:00:06+00:00",
+   "state": "ready",
+   "first_seen": "2026-12-26T18:07:39+00:00",
+   "title": "that's not how you pronounce it",
+   "kind": "short"
+  },
   {
    "id": "ads8SF2KT_s",
    "channel_id": "UCKoQPVYSFJt5HFvyKzkFtNg",
@@ -844,7 +880,7 @@
    "published": "2026-12-20T11:16:15+00:00",
    "state": "ready",
    "first_seen": "2026-12-20T13:23:04+00:00",
-   "title": "This Town Built Amazing Bike Paths (that nobody uses)",
+   "title": "The Amazing Bike Network that Nobody Uses",
    "kind": "video"
   },
   {
