@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-26T21:53:44+00:00",
+ "generated_at": "2026-12-27T01:32:56+00:00",
  "videos": [
   {
    "id": "cVGYBgpRbg0",
    "channel_id": "UC9CuvdOVfMPvKCiwdGKL3cQ",
    "published": "2026-12-26T21:30:27+00:00",
-   "state": "check",
+   "state": "ready",
    "first_seen": "2026-12-26T21:53:44+00:00",
    "title": "Anything else you'd like to share Jenna?",
    "kind": "short"
@@ -14,7 +14,7 @@
    "id": "ei6g49jxRxs",
    "channel_id": "UCx9l0FfNQ3G79_9SBxkhR9g",
    "published": "2026-12-26T21:00:02+00:00",
-   "state": "check",
+   "state": "ready",
    "first_seen": "2026-12-26T21:53:44+00:00",
    "title": "Taskmaster NZ Season 7, Episode 8 - 'Two-ply.'",
    "kind": "video"
@@ -23,7 +23,7 @@
    "id": "MHxOhCVQhR4",
    "channel_id": "UCEUPx_RbHwadQ6AwDBiiAFg",
    "published": "2026-12-26T20:48:43+00:00",
-   "state": "check",
+   "state": "ready",
    "first_seen": "2026-12-26T21:53:44+00:00",
    "title": "To all those we lost 🫡",
    "kind": "short"
@@ -32,7 +32,7 @@
    "id": "92z-kLnK_9E",
    "channel_id": "UCJ2ZDzMRgSrxmwphstrm8Ww",
    "published": "2026-12-26T20:00:24+00:00",
-   "state": "check",
+   "state": "ready",
    "first_seen": "2026-12-26T21:53:44+00:00",
    "title": "Oh that's not the lyrics!",
    "kind": "short"
