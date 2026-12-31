@@ -130,6 +130,7 @@ code{background:var(--chip);padding:0 .25rem;border-radius:.2rem}
   <label>Show Watch Later in the Queue at tier <select id="latertier"></select></label>
   <p>Sync target: <code id="slug"></code>, branch <code>state</code>. Needs a fine-grained token with Contents read and write on this repo only.</p>
   <label>Token <input class="txtin" type="password" id="tok" autocomplete="off" placeholder="paste token"></label>
+  <p id="tokMask"></p>
   <div>
     <button class="btn" id="tokSave">Save and test</button>
     <button class="btn" id="tokClear">Remove token</button>
@@ -242,13 +243,14 @@ let metaFailed = false;
 const metaTried = new Set();
 let chPatch = store.get("qt.chPatch", {});
 let chAdd = store.get("qt.chAdd", []);
+let chDel = store.get("qt.chDel", []);
 let pendingList = [], chOrder = [];
 let chRev = 0, chBusy = false, chTimer = null, chMsg = "", chBad = false;
 
 const isWatched = (id) => !!(state[id] && state[id].w);
 const startedAt = (id) => (state[id] && !state[id].w && state[id].s) || 0;
 const dateOf = (v) => Date.parse(v.published || v.added);
-const hasChPending = () => Object.keys(chPatch).length > 0 || chAdd.length > 0;
+const hasChPending = () => Object.keys(chPatch).length > 0 || chAdd.length > 0 || chDel.length > 0;
 
 function el(tag, cls, text) {
   const e = document.createElement(tag);
@@ -573,7 +575,10 @@ function scheduleCh() {
   chTimer = setTimeout(saveChannels, 4000);
 }
 
-function applyPatch(cfg, patch, adds) {
+function applyPatch(cfg, patch, adds, dels) {
+  const gone = new Set(dels.map((d) => d.toLowerCase()));
+  cfg.channels = cfg.channels.filter((c) => !gone.has(c.id.toLowerCase()));
+  cfg.pending = (cfg.pending || []).filter((p) => !gone.has(p.input.toLowerCase()));
   for (const ch of cfg.channels) {
     const p = patch[ch.id];
     if (p) Object.assign(ch, p);
@@ -594,6 +599,7 @@ async function saveChannels() {
   const start = chRev;
   const patch = JSON.parse(JSON.stringify(chPatch));
   const adds = chAdd.slice();
+  const dels = chDel.slice();
   setChMsg("Saving…");
   try {
     let saved = null;
@@ -603,7 +609,7 @@ async function saveChannels() {
       if (!r.ok) throw new Error("GitHub " + r.status);
       const j = await r.json();
       const cfg = JSON.parse(b64dec(j.content));
-      applyPatch(cfg, patch, adds);
+      applyPatch(cfg, patch, adds, dels);
       const put = await gh("PUT", CH_URL, {
         message: "channel settings",
         content: b64enc(JSON.stringify(cfg, null, 1) + "\n"),
@@ -617,6 +623,8 @@ async function saveChannels() {
     if (chRev === start) {
       chPatch = {};
       chAdd = [];
+      chDel = [];
+      store.set("qt.chDel", chDel);
       store.set("qt.chPatch", chPatch);
       store.set("qt.chAdd", chAdd);
       setChMsg("Saved");
@@ -641,9 +649,39 @@ function setCh(id, key, val) {
   updateCounts();
 }
 
+
+function removeSource(id, label) {
+  if (!token || !confirm("Remove " + label + "?")) return;
+  const key = id.toLowerCase();
+  const keep = (p) => p.input.toLowerCase() !== key;
+  chDel.push(id);
+  chAdd = chAdd.filter(keep);
+  pendingList = pendingList.filter(keep);
+  delete chPatch[id];
+  chans.delete(id);
+  chOrder = chOrder.filter((c) => c !== id);
+  queue.videos = queue.videos.filter((v) => v.channel_id !== id);
+  store.set("qt.chDel", chDel);
+  store.set("qt.chAdd", chAdd);
+  store.set("qt.chPatch", chPatch);
+  chRev++;
+  scheduleCh();
+  updateCounts();
+  render();
+}
+
+function removeBtn(id, label) {
+  const b = el("button", "btn", "Remove");
+  b.disabled = !token;
+  b.onclick = () => removeSource(id, label);
+  return b;
+}
+
 function parseChannelInput(text) {
   const t = String(text || "").trim();
   if (!t) return null;
+  const pl = t.match(/(?:^|[?&]list=)(PL[\w-]{16,})(?:&|$)/);
+  if (pl) return pl[1];
   if (/^UC[\w-]{22}$/.test(t)) return t;
   let m = t.match(/youtube\.com\/channel\/(UC[\w-]{22})/i);
   if (m) return m[1];
@@ -664,6 +702,8 @@ function addChannel() {
     pendingList.some((p) => p.input.toLowerCase() === key) ||
     chAdd.some((p) => p.input.toLowerCase() === key);
   if (known) { toast("Already added"); return; }
+  chDel = chDel.filter((d) => d.toLowerCase() !== key);
+  store.set("qt.chDel", chDel);
   chAdd.push({ input: input, tier: tier });
   store.set("qt.chAdd", chAdd);
   $("#chin").value = "";
@@ -703,6 +743,7 @@ function chRow(ch) {
   cb.onchange = () => setCh(ch.id, "muted", cb.checked);
   lab.prepend(cb);
   ctl.append(lab);
+  ctl.append(removeBtn(ch.id, ch.name || ch.id));
   li.append(ctl);
   return li;
 }
@@ -719,8 +760,11 @@ function renderChPanel() {
     seen.add(k);
     return true;
   });
-  $("#pendlist").replaceChildren(...pend.map((p) =>
-    el("li", null, "Pending: " + p.input + " (tier " + p.tier + ")")));
+  $("#pendlist").replaceChildren(...pend.map((p) => {
+    const li = el("li", null, "Pending: " + p.input + " (tier " + p.tier + ") ");
+    li.append(removeBtn(p.input, p.input));
+    return li;
+  }));
 }
 
 /* ---------- data ---------- */
@@ -731,9 +775,12 @@ async function load() {
       .then((r) => { if (!r.ok) throw new Error("queue.json " + r.status); return r.json(); }),
     loadChannels()
   ]);
+  const gone = new Set(chDel.map((d) => d.toLowerCase()));
+  c.channels = c.channels.filter((ch) => !gone.has(ch.id.toLowerCase()));
   queue = q;
   chans = new Map(c.channels.map((ch) => [ch.id, ch]));
-  pendingList = c.pending || [];
+  pendingList = (c.pending || []).filter((p) => !gone.has(p.input.toLowerCase()));
+  queue.videos = queue.videos.filter((v) => chans.has(v.channel_id));
   for (const id in chPatch) {
     const ch = chans.get(id);
     if (ch) Object.assign(ch, chPatch[id]);
@@ -1014,6 +1061,8 @@ $("#tapmarks").onchange = (e) => { tapStarts = e.target.checked; store.set("qt.t
 $("#latertier").value = String(prefs.laterTier);
 $("#latertier").onchange = (e) => setPref(Number(e.target.value));
 $("#slug").textContent = OWNER + "/" + REPO;
+const showTok = () => { $("#tokMask").textContent = token ? "Saved token: ******" + token.slice(-4) : "No token saved"; };
+showTok();
 $("#tokSave").onclick = async () => {
   const v = $("#tok").value.trim();
   const msg = $("#settingsMsg");
@@ -1024,6 +1073,7 @@ $("#tokSave").onclick = async () => {
   try {
     await pullRemote();
     store.set("qt.token", token);
+    showTok();
     rev++;
     store.set("qt.dirty", true);
     $("#tok").value = "";
@@ -1040,6 +1090,7 @@ $("#tokSave").onclick = async () => {
 $("#tokClear").onclick = () => {
   token = "";
   store.set("qt.token", "");
+  showTok();
   setStatus("local");
   $("#settingsMsg").textContent = "Token removed. Watched state stays on this device only.";
   render();

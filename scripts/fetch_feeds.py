@@ -47,6 +47,9 @@ def save(name, obj):
 
 def resolve(text):
     text = text.strip()
+    m = re.search(r"(?:^|[?&]list=)(PL[\w-]{16,})(?:&|$)", text)
+    if m:
+        return m.group(1)
     if re.fullmatch(r"UC[\w-]{22}", text):
         return text
     if text.startswith("http"):
@@ -64,8 +67,9 @@ def resolve(text):
 
 def fetch_feed(prefix, cid):
     """Entries list, [] if the feed does not exist (404), None on failure."""
+    pid = prefix + cid[2:] if prefix else cid
     status, body = get(
-        "https://www.youtube.com/feeds/videos.xml?playlist_id=" + prefix + cid[2:])
+        "https://www.youtube.com/feeds/videos.xml?playlist_id=" + pid)
     if status == 404:
         return []
     if status != 200:
@@ -74,10 +78,12 @@ def fetch_feed(prefix, cid):
         root = ET.fromstring(body)
     except ET.ParseError:
         return None
+    feed_title = root.findtext("a:title", namespaces=NS) or ""
     out = []
     for e in root.findall("a:entry", NS):
         out.append({
             "id": e.findtext("yt:videoId", namespaces=NS),
+            "feed": feed_title,
             "title": e.findtext("a:title", namespaces=NS) or "",
             "published": e.findtext("a:published", namespaces=NS) or "",
             "author": e.findtext("a:author/a:name", namespaces=NS) or "",
@@ -133,7 +139,8 @@ def main():
     for ch in cfg["channels"]:
         if ch.get("muted"):
             continue
-        for prefix, kind in FEEDS:
+        playlist = ch["id"].startswith("PL")
+        for prefix, kind in [("", "video")] if playlist else FEEDS:
             entries = fetch_feed(prefix, ch["id"])
             time.sleep(0.5)
             if entries is None:
@@ -143,7 +150,8 @@ def main():
                 v = videos.get(e["id"])
                 if v is None:
                     t = parse_time(e["published"])
-                    if t is not None and t < now - timedelta(days=SEED_DAYS):
+                    if (not playlist and t is not None
+                            and t < now - timedelta(days=SEED_DAYS)):
                         continue
                 if v is None:
                     v = {"id": e["id"], "channel_id": ch["id"],
@@ -156,8 +164,14 @@ def main():
                 # Do not let a general feed overwrite a short or vod tag.
                 if kind != "video" or v.get("kind") not in ("short", "vod"):
                     v["kind"] = kind
-                if e["author"] and not ch.get("name"):
-                    ch["name"] = e["author"]
+                name = e["feed"] if playlist else e["author"]
+                if name and not ch.get("name"):
+                    ch["name"] = name
+
+    ids = {c["id"] for c in cfg["channels"]}
+    if ids:
+        videos = {i: v for i, v in videos.items() if v["channel_id"] in ids}
+        new_ids = [i for i in new_ids if i in videos]    
 
     # States: ready (shown), hold (upcoming or live), check (not yet verified).
     cutoff = now - timedelta(days=WATCH_MAX_AGE_DAYS)
