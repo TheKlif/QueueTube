@@ -57,8 +57,8 @@ def resolve(text):
     else:
         url = "https://www.youtube.com/" + (text if text.startswith("@") else "@" + text)
     status, body = get(url)
-    for pat in (r'"(?:channelId|externalId)":"(UC[\w-]{22})"',
-                r"channel/(UC[\w-]{22})"):
+    for pat in (r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"',
+                r'"externalId":"(UC[\w-]{22})"'):
         m = re.search(pat, body)
         if m:
             return m.group(1)
@@ -147,6 +147,9 @@ def main():
                 print(f"warn: {ch['id']} {prefix} failed")
                 continue
             for e in entries:
+                name = e["feed"] if playlist else e["author"]
+                if name and not ch.get("name"):
+                    ch["name"] = name
                 v = videos.get(e["id"])
                 if v is None:
                     t = parse_time(e["published"])
@@ -164,9 +167,7 @@ def main():
                 # Do not let a general feed overwrite a short or vod tag.
                 if kind != "video" or v.get("kind") not in ("short", "vod"):
                     v["kind"] = kind
-                name = e["feed"] if playlist else e["author"]
-                if name and not ch.get("name"):
-                    ch["name"] = name
+
 
     ids = {c["id"] for c in cfg["channels"]}
     if ids:
