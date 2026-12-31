@@ -559,36 +559,63 @@
    "shorts": "hide",
    "live": "hide",
    "muted": false
+  },
+  {
+   "id": "UC4eYXhJI4-7wSWc8UNRwD4A",
+   "name": "NPR Music",
+   "tier": 4,
+   "shorts": "hide",
+   "live": "hide",
+   "muted": false
+  },
+  {
+   "id": "UCE1jXbVAGJQEORz9nZqb5bQ",
+   "name": "Ahoy",
+   "tier": 5,
+   "shorts": "hide",
+   "live": "hide",
+   "muted": false
+  },
+  {
+   "id": "UCgC4Nn0rqqdeqACnzaIMo_Q",
+   "name": "",
+   "tier": 4,
+   "shorts": "hide",
+   "live": "hide",
+   "muted": false
+  },
+  {
+   "id": "UCqpeqqzqqSb-280EB8oHDDA",
+   "name": "",
+   "tier": 4,
+   "shorts": "hide",
+   "live": "hide",
+   "muted": false
+  },
+  {
+   "id": "UCRDWbupIgwPM2pD4EgSiEDA",
+   "name": "Summoning Alt",
+   "tier": 5,
+   "shorts": "hide",
+   "live": "hide",
+   "muted": false
+  },
+  {
+   "id": "UCY30JRSgfhYXA6i6xX1erWg",
+   "name": "Smosh",
+   "tier": 2,
+   "shorts": "hide",
+   "live": "hide",
+   "muted": false
+  },
+  {
+   "id": "PLNTeCQdsBJTFI4Q5kxuStte43cm79AQ1R",
+   "name": "",
+   "tier": 2,
+   "shorts": "hide",
+   "live": "hide",
+   "muted": false
   }
  ],
- "pending": [
-  {
-   "input": "UC4eYXhJI4-7wSWc8UNRwD4A",
-   "tier": 4
-  },
-  {
-   "input": "UCE1jXbVAGJQEORz9nZqb5bQ",
-   "tier": 5
-  },
-  {
-   "input": "UCgC4Nn0rqqdeqACnzaIMo_Q",
-   "tier": 4
-  },
-  {
-   "input": "UCqpeqqzqqSb-280EB8oHDDA",
-   "tier": 4
-  },
-  {
-   "input": "UCRDWbupIgwPM2pD4EgSiEDA",
-   "tier": 5
-  },
-  {
-   "input": "@SmoshGames",
-   "tier": 2
-  },
-  {
-   "input": "PLNTeCQdsBJTFI4Q5kxuStte43cm79AQ1R",
-   "tier": 2
-  }
- ]
+ "pending": []
 }
